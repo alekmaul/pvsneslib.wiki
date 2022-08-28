@@ -79,7 +79,7 @@ char * updateTileMapAreaWithPriority(char *tileMap, u8 priority, u16 x, u16 y, u
         bgMapY++;
     }
 
-    return (u8 *)bgMapTemp;
+    return (char *)bgMapTemp;
 }
 ```
 
