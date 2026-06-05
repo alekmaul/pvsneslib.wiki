@@ -3,6 +3,7 @@
   1. **[Installation](https://github.com/alekmaul/pvsneslib/wiki/Installation)**
   1. **[PVSneslib and Visual Studio Code](https://github.com/alekmaul/pvsneslib/wiki/PVSneslib-and-Visual-Studio-Code)**
   1. **[First steps with No$sns emulator](https://github.com/alekmaul/pvsneslib/wiki/First-steps-with-No$sns-emulator)**
+  1. **[Logging with Mesen 2 emulator](https://github.com/alekmaul/pvsneslib/wiki/Logging-with-Mesen2-emulator)**
   1. **[Compiling from sources](https://github.com/alekmaul/pvsneslib/wiki/Compiling-from-sources)**
 
 # Programming #
