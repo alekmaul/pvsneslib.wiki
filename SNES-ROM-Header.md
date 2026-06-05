@@ -129,6 +129,9 @@ The `ROMSIZE` formula is generally $2^n$ KB.
 
 Exception: If you're using Super FX aka GSU-1, move this value to the Expansion RAM Size field, and put #$00 in this byte.  
 
+Super Everdrive X5 and older versions of snes9x have a max 128Kbyte save-RAM.
+Sd2snes, Fxpak, Snes9x 1.61, bsnes, Mesen have a max 256Kbyte of save-RAM.
+
 ### License Code
 Where the game is intended to be sold. Common values: #$00 - Japan; #$01 - USA; #$02 - Europe (enables 50fps PAL mode)  
 Store the code, from the table below, which best describes where the product will be sold.
