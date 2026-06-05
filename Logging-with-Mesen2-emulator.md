@@ -67,3 +67,7 @@ emu.log("Log messages active. Gathering characters from here from $0021FC...")
 Click **Script -> Run Script** (or simply press **F5** on your keyboard).
 
 You should instantly see the initial message in the console section of that window: *Log messages active. Gathering characters from here from $0021FC...*
+
+<img width="510" height="350" alt="log_mesen_tut01" src="https://github.com/user-attachments/assets/00877055-684a-4096-96a0-bf06283ddab4" />
+
+
