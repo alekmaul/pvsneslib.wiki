@@ -7,6 +7,11 @@ Do not push your pull request on master branch, always use the develop one
 # AI / LLM code  
 AI-generated code is prohibited. While you may consult with LLMs, all submitted code must be written and understood by you, the contributor, to ensure accuracy and copyright integrity.  
 
+# Guidance  
+1. Performance: Changes may be rejected if they cause a drop in maximum FPS (press F9 to run at an unlocked framerate and F10 to view the FPS).   
+1. Usefulness: Changes and features may not be accepted if we determine they're not useful enough or they are out of scope.  
+**Pull requests may be rejected for a variety of reasons, even if they are functional. Please consult with the team before making any significant changes.**
+
 # Semantic Commit Messages
 
 See how a minor change to your commit message style can make you a better programmer.
@@ -41,11 +46,6 @@ References:
 - https://www.conventionalcommits.org/
 - https://seesparkbox.com/foundry/semantic_commit_messages
 - http://karma-runner.github.io/1.0/dev/git-commit-msg.html
-
-# Guidance  
-1. Performance: Changes may be rejected if they cause a drop in maximum FPS (press F9 to run at an unlocked framerate and F10 to view the FPS).   
-1. Usefulness: Changes and features may not be accepted if we determine they're not useful enough or they are out of scope.  
-**Pull requests may be rejected for a variety of reasons, even if they are functional. Please consult with the team before making any significant changes.**
 
 # Wiki
 
