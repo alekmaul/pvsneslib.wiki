@@ -10,6 +10,7 @@ AI-generated code is prohibited. While you may consult with LLMs, all submitted 
 # Guidance  
 1. Performance: Changes may be rejected if they cause a drop in maximum FPS (press F9 to run at an unlocked framerate and F10 to view the FPS).   
 1. Usefulness: Changes and features may not be accepted if we determine they're not useful enough or they are out of scope.  
+
 **Pull requests may be rejected for a variety of reasons, even if they are functional. Please consult with the team before making any significant changes.**
 
 # Semantic Commit Messages
