@@ -5,6 +5,7 @@
   1. **[First steps with No$sns emulator](https://github.com/alekmaul/pvsneslib/wiki/First-steps-with-No$sns-emulator)**
   1. **[Logging with Mesen 2 emulator](https://github.com/alekmaul/pvsneslib/wiki/Logging-with-Mesen2-emulator)**
   1. **[Compiling from sources](https://github.com/alekmaul/pvsneslib/wiki/Compiling-from-sources)**
+  1. **[Contribute](https://github.com/alekmaul/pvsneslib/wiki/Contribute)**
 
 # Programming #
   1. **[Introduction](https://github.com/alekmaul/pvsneslib/wiki/Introduction)**
@@ -24,7 +25,6 @@
 
 # Misc #
   1. **[PVSneslib and Mesen2](https://github.com/alekmaul/pvsneslib/wiki/PVSneslib-and-Mesen2)**
-  1. **[Contribute](https://github.com/alekmaul/pvsneslib/wiki/Contribute)**
   1. **[Community FAQ](https://github.com/alekmaul/pvsneslib/wiki/Community-FAQ)**
   1. **[Community code](https://github.com/alekmaul/pvsneslib/wiki/Community-code)**
   1. **[Roadmap](https://github.com/alekmaul/pvsneslib/wiki/Roadmap)**
