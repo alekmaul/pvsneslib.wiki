@@ -4,6 +4,9 @@ Here are some tips when you want to contribute to PVSnesLib and commit code to b
 
 Do not push your pull request on master branch, always use the develop one
 
+# AI / LLM code  
+AI-generated code is prohibited. While you may consult with LLMs, all submitted code must be written and understood by you, the contributor, to ensure accuracy and copyright integrity.  
+
 # Semantic Commit Messages
 
 See how a minor change to your commit message style can make you a better programmer.
