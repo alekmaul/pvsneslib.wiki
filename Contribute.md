@@ -55,4 +55,4 @@ If you want to help us to maintain the wiki or create new sections, you can do i
 To do it, just clone the repository then update pages in the wiki folder.  
 When the pull request will be approved, it will be automatically synchronized with the content available here.
 
-The Wiki pages use the Markdown syntax, we recommend you to use Visual Studio Code to update it as you can see the result directly in the tool by using the sortcut Ctrl+Shift+V or by clicking on the icon available in the top right corner of the window.
+The Wiki pages use the Markdown syntax, we recommend you to use Visual Studio Code to update it as you can see the result directly in the tool by using the shortcut Ctrl+Shift+V or by clicking on the icon available in the top right corner of the window.
