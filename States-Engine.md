@@ -1,6 +1,6 @@
 The **states engine** is a small, generic finite-state-machine helper bundled with pvsneslib. It lets you split a game into independent "states" (intro, title screen, menu, gameplay, game over, …), each with its own `init` and `update` function, and it takes care of calling the right functions at the right time, frame after frame.
 
-## what is a state machine (FSM)?
+## what is a state machine?
 
 It is especially useful for organizing games into clear logical sections such as menus, gameplay, pause screens, and game over states.
 
