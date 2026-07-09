@@ -77,10 +77,9 @@ Return values are **not** put on the stack — they come back in the memory vari
 | C return type      | Register width       | How to set it up                                  |
 |---------------------|-----------------------|-----------------------------------------------------|
 | `void`              | n/a                   | nothing to do                                       |
-| `char` / `u8`       | 8-bit accumulator     | `SEP #$20` (8-bit A), load the byte into `A`        |
-| `short` / `u16` / pointer | 16-bit accumulator | `REP #$20` (16-bit A), load the word into `A`     |
+| `char` / `u8`       | 8-bit accumulator     | `SEP #$20` (8-bit), load memory `tcc__r0`        |
+| `short` / `u16` / pointer | 16-bit accumulator | `REP #$20` (16-bit), load the word into `tcc__r0`     |
 
-The compiler stages the result in a scratch/direct-page variable (referred to as `tcc__r0` in generated code) before the final load into `A`, but for hand-written asm you can simply load the result straight into `A` right before `RTS`/`RTL` — there's no requirement to use that intermediate variable yourself.
 
 ```asm
 ; return a u8 (char) result
