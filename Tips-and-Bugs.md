@@ -111,3 +111,21 @@ Use :
     ..
     ;bla bla
 ```
+
+### Enum Type Casting in nested or simple switch statements  
+
+Avoid using explicit type casting on enum variables when they are used within a nested or even simple switch statement. This can lead to unexpected compilation errors or incorrect runtime behavior.  
+
+```
+switch((EnumType) outer_val) {
+    case 0:
+        // Avoid casting directly in the switch condition
+        switch(my_enum_var) { 
+            case VAL_A: 
+                // logic
+                break;
+        }
+        break;
+}
+```
+
