@@ -8,7 +8,7 @@
 # Programming #
   1. **[Introduction](https://github.com/alekmaul/pvsneslib/wiki/Introduction)**
   1. **[Hello World example](https://github.com/alekmaul/pvsneslib/wiki/Compiling-helloworld-example)**
-  1. **[Input and Output](https://github.com/alekmaul/pvsneslib/wiki/Input-and-Output)**
+  1. **[Gamepad and peripherals](https://github.com/alekmaul/pvsneslib/wiki/Gamepad-and-Peripherals)**
   1. **[Backgrounds](https://github.com/alekmaul/pvsneslib/wiki/Backgrounds)**
   1. **[Sprites](https://github.com/alekmaul/pvsneslib/wiki/Sprites)**
   1. **[Dynamic Sprites](https://github.com/alekmaul/pvsneslib/wiki/Dynamic-Sprites)**
@@ -21,6 +21,7 @@
   1. **[ASM development](https://github.com/alekmaul/pvsneslib/wiki/Write-assembly-code)**
 
 # Engine tutorials #
+  1. **[Text and Variable Width Text](https://github.com/alekmaul/pvsneslib/wiki/Text-and-Variable-Width-Text-Engines)**
   1. **[Map and Object Engines](https://github.com/alekmaul/pvsneslib/wiki/Map-and-Object-Engines)**
   1. **[Game States Engine](https://github.com/alekmaul/pvsneslib/wiki/Game-States-Engine)**
 
