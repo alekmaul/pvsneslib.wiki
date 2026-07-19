@@ -84,8 +84,7 @@ But *_only text color is important_*.
 
 Color is designed with the Red, Green and Blue parameters.
 
-![colors](http://www.portabledev.com/wp-content/uploads/2018/02/200px-additivecolor.svg_.png)
-
+<img width="200" height="200" alt="text_tut01" src="https://github.com/user-attachments/assets/1dad113f-5189-4eb2-a9c3-a6bf153a38a3" />
 
 Each parameter must be a number between **0 and 31**. And you must call function **RGB15** to have the final correct color.
 So, **RGB15(0,0,0)** is the black color and **RGB15(31,31,31)** is the white color.
@@ -99,7 +98,7 @@ consoleSetTextCol(RGB15(31,0,0), RGB15(0,0,0));
 
 Basically, a custom font is a tiled background, each tile representing a specific character.
 
-![font](http://www.portabledev.com/wp-content/uploads/2018/02/pvsneslibfont.png)
+<img width="768" height="8" alt="text_tut02" src="https://github.com/user-attachments/assets/53339d0c-e95e-4f46-a5f5-3919f01f7ec0" />
 
 The layout is very important, each character must be 8x8 pixels and only from ascii code 32 to 127.
 You also have only two colors, the background color (which is the transparent color) and the font color.
@@ -107,7 +106,7 @@ We are not going to use the palette for the text font, but you must know that th
 
 For a more accurate editing, I suggest you to display a grid (8×8 pixels) in your favourite graphics editor.
 
-![font1](http://www.portabledev.com/wp-content/uploads/2018/02/pvsneslibfont_1.png)
+<img width="919" height="78" alt="text_tut03" src="https://github.com/user-attachments/assets/38d430c9-420e-4ae5-9ed4-0b675291b92b" />
 
 One more thing to know about this layout, it must be compiled with the "non optimized" **-R** flag of gfx4snes (to avoid lost of characters).
 
@@ -202,7 +201,7 @@ consolevwTextUpdate();
 
 Basically, a variable width font is a tiled background, each tile representing a specific character. 
 
-![font](http://www.portabledev.com/wp-content/uploads/2018/02/pvsneslibfont.png)
+<img width="768" height="8" alt="text_tut04" src="https://github.com/user-attachments/assets/80427bf4-16ce-4966-bfa8-ced71546967a" />
 
 But, a specific tool named `fnt4snes` is use to convert the graphics and also export a table with the width of each character.
 
@@ -216,7 +215,7 @@ To allow PVSnesLib to calculate the width of each character, you need to put a r
 
 ![font](http://www.portabledev.com/wp-content/uploads/2018/02/pvsneslibfont.png)
 
-Youc an change the RED color for another one with a parameter to `fnt4snes`.
+You can change the RED color for another one with the `-b` parameter to `fnt4snes`.
 
 ### Putting it all together
 
