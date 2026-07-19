@@ -179,7 +179,9 @@ Use **consoleDrawvwText(lineidx, xcol, ycol, text)** to render a null-terminated
 
 Characters outside ASCII 0x20–0x7F are silently skipped, and drawing stops at the null terminator or once the line is full (32 tiles).
 
+```c
 consoleDrawvwText(0, 4, 10, "Hello variable width world!");
+```
 
 You can also set the high byte (palette / priority / flip bits, `VHPC CC00`) applied to every tilemap entry written by `consoleDrawvwText` with **consoleSetvwTextMapAttr(mapAttr)** (default is `0`).
 
@@ -197,13 +199,13 @@ WaitForVBlank();
 consolevwTextUpdate();
 }
 ```
-### CustomVariable width font
+### Create you variable width font
 
 Basically, a variable width font is a tiled background, each tile representing a specific character. 
 
 <img width="768" height="8" alt="text_tut04" src="https://github.com/user-attachments/assets/80427bf4-16ce-4966-bfa8-ced71546967a" />
 
-But, a specific tool named `fnt4snes` is use to convert the graphics and also export a table with the width of each character.
+But, a specific tool named `fnt4snes` is use to convert the graphics and also export a table with the width of each character. Only characters from ascii code 32 to 127 are usable. This is the reason why the bimtap *must* be 768 pixels width and 8 pixel sheight.
 
 ```makefile
 pvsneslibfont.pic: pvsneslibfont.png
@@ -213,7 +215,7 @@ pvsneslibfont.pic: pvsneslibfont.png
 
 To allow PVSnesLib to calculate the width of each character, you need to put a red dot on first line, when you want to finish one charcater. A charecter can't exceed 7 pixels width.
 
-![font](http://www.portabledev.com/wp-content/uploads/2018/02/pvsneslibfont.png)
+<img width="751" height="234" alt="text_tut05" src="https://github.com/user-attachments/assets/51c6c77e-562e-45ad-ab01-4b5867a495dc" />
 
 You can change the RED color for another one with the `-b` parameter to `fnt4snes`.
 
