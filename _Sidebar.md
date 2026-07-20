@@ -24,6 +24,7 @@
   1. **[Text and Variable Width Text](https://github.com/alekmaul/pvsneslib/wiki/Text-and-Variable-Width-Text-Engines)**
   1. **[Map and Object Engines](https://github.com/alekmaul/pvsneslib/wiki/Map-and-Object-Engines)**
   1. **[Game States Engine](https://github.com/alekmaul/pvsneslib/wiki/Game-States-Engine)**
+  1. **[Score Engine](https://github.com/alekmaul/pvsneslib/wiki/Score-Engine)**
 
 # Misc #
   1. **[PVSneslib and Mesen2](https://github.com/alekmaul/pvsneslib/wiki/PVSneslib-and-Mesen2)**
