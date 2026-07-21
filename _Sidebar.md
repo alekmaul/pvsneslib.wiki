@@ -14,17 +14,19 @@
   1. **[Dynamic Sprites](https://github.com/alekmaul/pvsneslib/wiki/Dynamic-Sprites)**
   1. **[Meta Sprites](https://github.com/alekmaul/pvsneslib/wiki/Meta-Sprites)**
   1. **[Sounds and Musics](https://github.com/alekmaul/pvsneslib/wiki/Sounds-and-Musics)**
-  1. **[Graphic Memory Best Practices](https://github.com/alekmaul/pvsneslib/wiki/VRAM-Best-Practices)**
-  1. **[Graphic Visual Effects]( https://github.com/alekmaul/pvsneslib/wiki/Graphic-Visual-Effects)**
-  1. **[Pal and NTSC]( https://github.com/alekmaul/pvsneslib/wiki/PAL-and-NTSC)**
-  1. **[HiRom and FastRom](https://github.com/alekmaul/pvsneslib/wiki/HiRom-and-FastRom)**
-  1. **[ASM development](https://github.com/alekmaul/pvsneslib/wiki/Write-assembly-code)**
 
 # Engine tutorials #
   1. **[Text and Variable Width Text](https://github.com/alekmaul/pvsneslib/wiki/Text-and-Variable-Width-Text-Engines)**
   1. **[Map and Object Engines](https://github.com/alekmaul/pvsneslib/wiki/Map-and-Object-Engines)**
   1. **[Game States Engine](https://github.com/alekmaul/pvsneslib/wiki/Game-States-Engine)**
   1. **[Score Engine](https://github.com/alekmaul/pvsneslib/wiki/Score-Engine)**
+
+# Programming Techniques #
+  1. **[Graphic Memory Best Practices](https://github.com/alekmaul/pvsneslib/wiki/VRAM-Best-Practices)**
+  1. **[Graphic Visual Effects]( https://github.com/alekmaul/pvsneslib/wiki/Graphic-Visual-Effects)**
+  1. **[Pal and NTSC]( https://github.com/alekmaul/pvsneslib/wiki/PAL-and-NTSC)**
+  1. **[HiRom and FastRom](https://github.com/alekmaul/pvsneslib/wiki/HiRom-and-FastRom)**
+  1. **[ASM development](https://github.com/alekmaul/pvsneslib/wiki/Write-assembly-code)**
 
 # Misc #
   1. **[PVSneslib and Mesen2](https://github.com/alekmaul/pvsneslib/wiki/PVSneslib-and-Mesen2)**
