@@ -17,7 +17,6 @@ The first thing to use the display system is to init the console with the backgr
 We will see later how to customize the font. PVSneslib is shipped with a default font named pvsneslibfont.bmp. Just take a look at it to know how characters are.
 
 To init display system, just call **consoleInitText(0,0, &snesfont, &snespalfont)** where :
-
 - the first parameter is the background that will handle the text (0..2)
 - the second one is the palette number (0..16)
 - the third one is the address of graphics for font converted with gfx4snes
@@ -193,10 +192,9 @@ Once your lines are drawn, call **consolevwTextUpdate()** to DMA all dirty line 
 
 ```c
 while (1) {
-// ... game logic, maybe redraw some lines with consoleDrawvwText ...
-
-WaitForVBlank();
-consolevwTextUpdate();
+    // ... game logic, maybe redraw some lines with consoleDrawvwText ...
+    WaitForVBlank();
+    consolevwTextUpdate();
 }
 ```
 ### Create you variable width font
@@ -229,22 +227,22 @@ extern char vwfonttiles;
 extern char vwfontwidths;
 int main(void)
 {
-// Initialize the variable width font system
-consoleInitvwText(&vwfonttiles, &vwfontwidths);
-// Assign a VRAM destination to line 0 and clear it
-consoleSetvwTextLineAddr(0, 0x4000);
-consoleSetvwTextClearLine(0);
+    // Initialize the variable width font system
+    consoleInitvwText(&vwfonttiles, &vwfontwidths);
+    // Assign a VRAM destination to line 0 and clear it
+    consoleSetvwTextLineAddr(0, 0x4000);
+    consoleSetvwTextClearLine(0);
 
-// Draw some text into the line buffer
-consoleDrawvwText(0, 4, 10, "Hello variable width world!");
+    // Draw some text into the line buffer
+    consoleDrawvwText(0, 4, 10, "Hello variable width world!");
 
-setScreenOn();
+    setScreenOn();
 
-while (1) {
-    WaitForVBlank();
-    consolevwTextUpdate();
-}
+    while (1) {
+        WaitForVBlank();
+        consolevwTextUpdate();
+    }
 
-return 0;
+    return 0;
 }
 ```

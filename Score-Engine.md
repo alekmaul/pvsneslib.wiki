@@ -116,7 +116,7 @@ u8 scoreCmp(scoMemory *source, scoMemory *dest);
 Compares `*source` against `*dest` and returns:
 
 | Return value | Meaning |
-|:---:|---|
+|---|---|
 | `0x00` | `*source` equals `*dest` |
 | `0xFF` | `*source` is **greater** than `*dest` |
 | `0x01` | `*source` is **less** than `*dest` |
