@@ -1,11 +1,9 @@
 If you have installed successfully PVSneslib, you also have snes-examples installed.
-
-Go to snes-examples/hello_world to have the famous Hello World example.
+Go to `snes-examples/hello_world` to have the famous Hello World example.
 
 # Tips to help you with coding
 
 In this example, all the source code are in the **src** directory. It consists of only one file **hello_world.c**.
-
 You can change this behavior by adding a SRC variable in the **makefile**.
 
 It works if you set the SRC variable before the include of snes_rules :
@@ -39,7 +37,7 @@ all: bitmaps $(ROMNAME).sfc
 
 # Note on hdr.asm
 
->[!IPORTANT]
+>[!IMPORTANT]
 >Since **v4.6** of PVSnesLib, hdr.asm is generated automatically by snes_rules from a few variables you set in your Makefile (ROMNAME, ROMTITLE, ROMSIZE, SRAMSIZE, COUNTRY, …).
 
 You no longer need to hand-edit it. If you want full manual control over the header instead, set **AUTOHDR := 0** in your Makefile and use your own hdr.asm.
