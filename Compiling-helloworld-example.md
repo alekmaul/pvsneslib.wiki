@@ -68,13 +68,11 @@ extern char tilfont, palfont;
 int main(void)
 {
     // Initialize text console with our font
-    consoleSetTextMapPtr(0x6800);
-    consoleSetTextGfxPtr(0x3000);
-    consoleSetTextOffset(0x0100);
-    consoleInitText(0, 16 * 2, &tilfont, &palfont);
+    // Default Map is 0x6800, Gfx is 0x3000 and offset is 0
+    consoleInitText(0, 16 * 2, &pvsneslibfont_til, &pvsneslibfont_pal);
 
     // Init background
-    bgSetGfxPtr(0, 0x2000);
+    bgSetGfxPtr(0, 0x3000);
     bgSetMapPtr(0, 0x6800, SC_32x32);
 
     // Now Put in 16 color mode and disable Bgs except current
@@ -102,27 +100,15 @@ The SNES initialization is now handled automatically by the runtime system, so y
 
 ```c
     // Initialize text console with our font
-    consoleSetTextMapPtr(0x6800);
-    consoleSetTextGfxPtr(0x3000);
-    consoleSetTextOffset(0x0100);
-    consoleInitText(0, 16 * 2, &tilfont, &palfont);
-```
-
-Then, as we want to use the default font engine, we need to prepare text VRAM entries with:
-
-```c
-    // Initialize text console with our font
-    consoleSetTextMapPtr(0x6800);
-    consoleSetTextGfxPtr(0x3000);
-    consoleSetTextOffset(0x0100);
-    consoleInitText(0, 16 * 2, &tilfont, &palfont);
+    // Default Map is 0x6800, Gfx is 0x3000 and offset is 0
+    consoleInitText(0, 16 * 2, &pvsneslibfont_til, &pvsneslibfont_pal);
 ```
 
 After that, we must declare where the SNES need to put the background in VRAM and we put the SNES in mode 1, which is the most popular mode for games:
 
 ```c
     // Init background
-    bgSetGfxPtr(0, 0x2000);
+    bgSetGfxPtr(0, 0x3000);
     bgSetMapPtr(0, 0x6800, SC_32x32);
 
     // Now Put in 16 color mode and disable Bgs except current
@@ -161,19 +147,16 @@ The font is declare outside the **hello_world.c** file, but we need to add an ex
 extern char tilfont, palfont;
 ```
 
-Then, in **data.asm** file, you declare all the assets compiled with PVSneslib tools. In our case, only the font:
+Then, in **data.asm** file, you declare all the assets compiled with PVSneslib tools. In our case, only the font.
 
 ```c
 .section ".rodata1" superfree
 
-tilfont:
-.incbin "pvsneslibfont.pic"
-
-palfont:
-.incbin "pvsneslibfont.pal"
+.include "pvsneslibfont_data.as"
 
 .ends
 ```
+>[!IMPORTANT]
 > You must remember that each section must be lower than 32 Kilobytes. If you want more space, just add other sections with another name than .rodata1 (like .fontdata for example)
 
 # How to compile
