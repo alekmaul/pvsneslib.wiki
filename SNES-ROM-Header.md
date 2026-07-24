@@ -172,6 +172,44 @@ This entry is primarily used for **software versioning**. When a game was re-rel
 | `$02` | 1.2 | Second revision (Rare, usually for major overhauls). |
 | `$03+` | 1.3+ | Subsequent revisions. |
 
+## Generating hdr.asm automatically
+
+>[!IMPORTANT]
+>Since v4.6, PVSnesLib projects don't need to keep a hand-written `hdr.asm`.  
+
+`devkitsnes/snes_rules` creates automatically it for you from **Makefile** variables, before the rest of the build even looks for source files, so the generated file gets compiled and linked exactly like a normal `hdr.asm`.
+
+Set any of these in your project's `Makefile`, **before** `include ${PVSNESLIB_HOME}/devkitsnes/snes_rules`.
+
+| Variable        | Meaning                                   | Default        |
+|-----------------|--------------------------------------------|----------------|
+| `ROMTITLE`      | Game title burned into the header (≤21 chars) | value of `ROMNAME` |
+| `CARTRIDGETYPE` | Cartridge hardware byte (see above) | `00` |
+| `ROMSIZE`       | ROM size code (see above) | `08` (2 Mbit) |
+| `ROMBANKS`      | Number of 32 KB banks for `.ROMBANKS` (see above) | `08` |
+| `SRAMSIZE`      | SRAM size code (see above) | `00`           |
+| `COUNTRY`       | Country/region code (see above) | `01` (US)      |
+| `LICENSEECODE`  | Licensee code (see above) | `00` |
+| `VERSION`       | ROM version byte (see above) | `00` |
+
+`LOROM`/`HIROM` and `SLOWROM`/`FASTROM` are filled in automatically from the `HIROM` and `FASTROM` variables you already set for the [HiRom and FastRom](https://github.com/alekmaul/pvsneslib/wiki/HiRom-and-FastRom) build modes — you don't set them here.
+
+Example, matching the classic hello_world header:
+
+```makefile
+export ROMNAME  := hello_world
+export ROMTITLE := LIBSNES HELLO WORLD
+export ROMSIZE  := 08
+export SRAMSIZE := 00
+export COUNTRY  := 01
+
+include ${PVSNESLIB_HOME}/devkitsnes/snes_rules
+```
+
+>[!NOTE]
+>If your project needs something the variables above can't express (a coprocessor cartridge type with extra header fields, a custom memory map, etc.), set `AUTOHDR := 0` before the `include` line and keep
+committing your own `hdr.asm` as before — nothing else changes.
+
 ### Real-World Examples
 
 #### **Example 1: Super Mario World**

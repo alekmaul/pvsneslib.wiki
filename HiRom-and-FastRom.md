@@ -82,6 +82,12 @@ include ${PVSNESLIB_HOME}/devkitsnes/snes_rules
 ```
 That's all, the source code is exactly the same as a LoRow/SlowRom source code.  
 
+>[!NOTE]
+>`hdr.asm`, which is generated automatically since **v4.6** of PVSnesLib, doesn't need to change between LoROM/HiROM or Slow/FastROM projects.
+>`snes_rules` picks the right `LOROM/HIROM` and `SLOWROM/FASTROM` header keywords from these same `HIROM`/`FASTROM` variables automatically.  
+
+The actual bank-mapping differences are handled inside crt0_snes.asm via .BASE, not in the header.  
+
 
 You can see FastRom  and HiRom support in **no$snes** emulator with **F10** key:  
 ![fasthi_1](https://github.com/alekmaul/pvsneslib/assets/2528347/c2ace721-19dc-4a1f-a958-0f17c58ef7d2)

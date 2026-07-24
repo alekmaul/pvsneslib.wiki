@@ -6,10 +6,10 @@ Go to snes-examples/hello_world to have the famous Hello World example.
 
 In this example, all the source code are in the **src** directory. It consists of only one file **hello_world.c**.
 
-You can change this behavior by adding a SRC variable in the makefile.
+You can change this behavior by adding a SRC variable in the **makefile**.
 
 It works if you set the SRC variable before the include of snes_rules :
-```bash
+```makefile
 SRC=./source
 
 include ${PVSNESLIB_HOME}/devkitsnes/snes_rules)`
@@ -17,10 +17,40 @@ include ${PVSNESLIB_HOME}/devkitsnes/snes_rules)`
 
 If you are skilled with assembly code, you can also add another variable to allow the creation of **.dbg** files, each debug file is create during compilation process.
 
-```bash
+```makefile
 export PVSNESLIB_DEBUG=1
 
 include ${PVSNESLIB_HOME}/devkitsnes/snes_rules)`
+``` 
+
+`hello_world` example uses a specific compilation rule to avoid to have all the logs of how the compilation process works.
+```makefile
+all: buildWithSummary
+
+buildActual: bitmaps $(OBJS) $(ROMNAME).sfc
+```
+
+`buildWithSummary` and `buildActual` are mandatory to use this specific compilation rule and defined in **snes_rules**.
+
+If you want all the logs, replace these two entries with:
+```makefile
+all: bitmaps $(ROMNAME).sfc
+```
+
+# Note on hdr.asm
+
+>[!IPORTANT]
+>Since **v4.6** of PVSnesLib, hdr.asm is generated automatically by snes_rules from a few variables you set in your Makefile (ROMNAME, ROMTITLE, ROMSIZE, SRAMSIZE, COUNTRY, …).
+
+You no longer need to hand-edit it. If you want full manual control over the header instead, set **AUTOHDR := 0** in your Makefile and use your own hdr.asm.
+
+See SNES ROM Header [wiki page](https://github.com/alekmaul/pvsneslib/wiki/SNES-ROM-Header) for the full list of variables.
+
+You need to add the variables for the header configuration of the SNES rom in the **makefile**.
+```makefile
+# ROMNAME and variables are  used in snes_rules file
+export ROMNAME := hello_world
+export ROMTITLE := LIBSNES HELLO WORLD
 ``` 
 
 # Explanation of main code
@@ -29,7 +59,7 @@ As any C program, the main function is mandatory and is the entry point automati
 
 Here is the complete code of **Hello World** example:
 
-```bash
+```c
 #include <snes.h>
 
 extern char tilfont, palfont;
@@ -70,7 +100,7 @@ int main(void)
 
 The SNES initialization is now handled automatically by the runtime system, so you can start directly with your program logic. If you need console text functionality, you can initialize the text console with:
 
-```bash
+```c
     // Initialize text console with our font
     consoleSetTextMapPtr(0x6800);
     consoleSetTextGfxPtr(0x3000);
@@ -80,7 +110,7 @@ The SNES initialization is now handled automatically by the runtime system, so y
 
 Then, as we want to use the default font engine, we need to prepare text VRAM entries with:
 
-```bash
+```c
     // Initialize text console with our font
     consoleSetTextMapPtr(0x6800);
     consoleSetTextGfxPtr(0x3000);
@@ -90,7 +120,7 @@ Then, as we want to use the default font engine, we need to prepare text VRAM en
 
 After that, we must declare where the SNES need to put the background in VRAM and we put the SNES in mode 1, which is the most popular mode for games:
 
-```bash
+```c
     // Init background
     bgSetGfxPtr(0, 0x2000);
     bgSetMapPtr(0, 0x6800, SC_32x32);
@@ -103,7 +133,7 @@ After that, we must declare where the SNES need to put the background in VRAM an
 
 That's all, just after, we put the text and wait for an inifite loop!
     
-```bash
+```c
     // Draw a wonderful text :P
     consoleDrawText(10, 10, "Hello World !");
     consoleDrawText(6, 14, "WELCOME TO PVSNESLIB");
@@ -127,13 +157,13 @@ The font used for **Hello World** example is in main directory. You can change i
 
 The font is declare outside the **hello_world.c** file, but we need to add an external declaration to allow **consoleInitText**  to work:
 
-```bash
+```c
 extern char tilfont, palfont;
 ```
 
 Then, in **data.asm** file, you declare all the assets compiled with PVSneslib tools. In our case, only the font:
 
-```bash
+```c
 .section ".rodata1" superfree
 
 tilfont:

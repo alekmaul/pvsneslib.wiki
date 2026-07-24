@@ -16,3 +16,12 @@ You can download the complete archive in [release section](https://github.com/al
 You can browse the documentation [here](https://alekmaul.github.io/pvsneslib/).
 
 Welcome to PVSnesLib world and enjoy doing some homebrews for your SNES !
+
+## Support PVSnesLib
+
+If you find this project useful and PVSnesLib helped you create a game, consider supporting development:
+
+[![Donate](https://img.shields.io/badge/Donate-PayPal-yellow?logo=paypal)](https://paypal.me/GIRARD996)
+
+Your support helps maintain documentation, tools and examples.  
+
