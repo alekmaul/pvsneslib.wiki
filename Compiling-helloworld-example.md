@@ -158,7 +158,7 @@ Then, in **data.asm** file, you declare all the assets compiled with PVSneslib t
 >[!IMPORTANT]
 > You must remember that each section must be lower than 32 Kilobytes. If you want more space, just add other sections with another name than .rodata1 (like .fontdata for example)
 
-At the end, in your .c file where you need to use the fonc (hello_world.c) in our case, you need to include the declaration.
+At the end, in your `.c` file where you need to use the font (`hello_world.c` in our case), you need to include the declaration.
 ```c
 #include "../pvsneslibfont.inc"
 ```
