@@ -1,10 +1,10 @@
-If you have installed successfully PVSneslib, you also have snes-examples installed.
-Go to `snes-examples/hello_world` to have the famous Hello World example.
+If you have installed successfully PVSneslib, you also have snes-examples installed.  
+Go to `snes-examples/hello_world` to have the famous Hello World example.  
 
 # Tips to help you with coding
 
-In this example, all the source code are in the **src** directory. It consists of only one file **hello_world.c**.
-You can change this behavior by adding a SRC variable in the **makefile**.
+In this example, all the source code are in the **src** directory. It consists of only one file **hello_world.c**.  
+You can change this behavior by adding a SRC variable in the **makefile**.  
 
 It works if you set the SRC variable before the include of snes_rules :
 ```makefile
@@ -60,7 +60,7 @@ Here is the complete code of **Hello World** example:
 ```c
 #include <snes.h>
 
-extern char tilfont, palfont;
+#include "../pvsneslibfont.inc"
 
 //---------------------------------------------------------------------------------
 int main(void)
@@ -154,8 +154,14 @@ Then, in **data.asm** file, you declare all the assets compiled with PVSneslib t
 
 .ends
 ```
+
 >[!IMPORTANT]
 > You must remember that each section must be lower than 32 Kilobytes. If you want more space, just add other sections with another name than .rodata1 (like .fontdata for example)
+
+At the end, in your .c file where you need to use the fonc (hello_world.c) in our case, you need to include the declaration.
+```c
+#include "../pvsneslibfont.inc"
+```
 
 # How to compile
 
