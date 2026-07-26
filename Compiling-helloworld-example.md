@@ -105,7 +105,7 @@ The SNES initialization is now handled automatically by the runtime system, so y
 
 It will use the default font shipped with PVSnesLib.  
 
-<img width="256" height="24" alt="hello_world_tut00" src="https://github.com/user-attachments/assets/fa4faae6-49c5-4cb3-b517-e3a045c9ee66" />
+<img width="512" height="48" alt="hello_world_tut00" src="https://github.com/user-attachments/assets/fa4faae6-49c5-4cb3-b517-e3a045c9ee66" />
 
 After that, we must declare where the SNES need to put the background in VRAM and we put the SNES in mode 1, which is the most popular mode for games:
 
@@ -166,4 +166,4 @@ When you run it in mesenCE, you will see this screen:
 
 That's all! you're ready to do a great SNES game for our awesome console. Try to look at all examples to understand how to use joypad, other graphic modes, and so on.
 
-Next step is to understand how to handle background and graphics, I suggest to consult the Background wiki page for that.
+Next step is to understand how to handle background and graphics, I suggest to consult the Background [wiki page](https://github.com/alekmaul/pvsneslib/wiki/Backgrounds) for that.
