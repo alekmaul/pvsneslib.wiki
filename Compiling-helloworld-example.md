@@ -154,7 +154,7 @@ make
 ```
 It will produce small set of lines to explain what's going on (it's also here where you can see errors).
 
-![image](https://github.com/alekmaul/pvsneslib/assets/2528347/78dadffa-bc9f-4391-b99c-066325c5c8ce)
+<img width="718" height="320" alt="hello_world_tut02" src="https://github.com/user-attachments/assets/1545ce62-c62b-4ded-845a-ff42a07c84e6" />
 
 >[!NOTE]
 >The full set of logs are saved in the file named `hello_world.log`.
@@ -163,7 +163,7 @@ you will have a **.sfc** file produced name **hello_world.sfc**.
 
 When you run it in mesenCE, you will see this screen:
 
-![image](https://github.com/alekmaul/pvsneslib/assets/2528347/3a8d8d9c-8e23-4f19-a44f-db1221f63f01)
+<img width="261" height="285" alt="hello_world_tut01" src="https://github.com/user-attachments/assets/01b85651-a390-4693-99c3-76f4e7220955" />
 
 That's all! you're ready to do a great SNES game for our awesome console. Try to look at all examples to understand how to use joypad, other graphic modes, and so on.
 
