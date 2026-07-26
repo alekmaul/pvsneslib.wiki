@@ -105,8 +105,7 @@ The SNES initialization is now handled automatically by the runtime system, so y
 
 It will use the default font shipped with PVSnesLib.  
 
-<font>
-
+<img width="256" height="24" alt="hello_world_tut00" src="https://github.com/user-attachments/assets/fa4faae6-49c5-4cb3-b517-e3a045c9ee66" />
 
 After that, we must declare where the SNES need to put the background in VRAM and we put the SNES in mode 1, which is the most popular mode for games:
 
