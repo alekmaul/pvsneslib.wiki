@@ -22,6 +22,7 @@
   1. **[Score Engine](https://github.com/alekmaul/pvsneslib/wiki/Score-Engine)**
 
 # Programming Techniques #
+  1. **[Showcase examples](https://github.com/alekmaul/pvsneslib/wiki/Examples-gallery)**
   1. **[Interrupts](https://github.com/alekmaul/pvsneslib/wiki/Interrupt-Management)**
   1. **[HiRom and FastRom](https://github.com/alekmaul/pvsneslib/wiki/HiRom-and-FastRom)**
   1. **[Graphic Visual Effects]( https://github.com/alekmaul/pvsneslib/wiki/Graphic-Visual-Effects)**
