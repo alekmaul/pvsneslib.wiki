@@ -4,9 +4,6 @@ All SNES rom have an internal header that is used to identifying the game, produ
 Although it's not required to run a game on real hardware, the SNES ROM Header was used during the Nintendo approval process for validation and it's also used by the SNES emulators to identify and determine the memory layout and ROM type.
 
 ## Generating hdr.asm automatically
-
-PVSnesLib automatically generates the SNES ROM header during the build process.
-
 >[!IMPORTANT]
 >Since v4.6 of **PVSnesLib**, you should **never edit `hdr.asm` manually**. This file is generated automatically during compilation from your project configuration and the final linked ROM.
 
@@ -24,8 +21,6 @@ The generated header contains all metadata required by the SNES cartridge format
 - Interrupt vectors
 
 Although the SNES hardware itself only uses a small portion of this information during startup, emulators, flash cartridges, ROM utilities and debugging tools rely heavily on the header being correct.
-
-## Automatic Header Generation
 
 `devkitsnes/snes_rules` creates automatically `hdr.asm` for you from **Makefile** variables, before the rest of the build even looks for source files, so the generated file gets compiled and linked exactly like a normal `hdr.asm`.
 
