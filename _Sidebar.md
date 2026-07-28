@@ -14,6 +14,7 @@
   1. **[Dynamic Sprites](https://github.com/alekmaul/pvsneslib/wiki/Dynamic-Sprites)**
   1. **[Meta Sprites](https://github.com/alekmaul/pvsneslib/wiki/Meta-Sprites)**
   1. **[Sounds and Musics](https://github.com/alekmaul/pvsneslib/wiki/Sounds-and-Musics)**
+  1. **[SNES ROM Header](https://github.com/alekmaul/pvsneslib/wiki/SNES-ROM-Header)**
 
 # Engine tutorials #
   1. **[Text and Variable Width Text](https://github.com/alekmaul/pvsneslib/wiki/Text-and-Variable-Width-Text-Engines)**
@@ -22,7 +23,6 @@
   1. **[Score Engine](https://github.com/alekmaul/pvsneslib/wiki/Score-Engine)**
 
 # Programming Techniques #
-  1. **[SNES ROM Header](https://github.com/alekmaul/pvsneslib/wiki/SNES-ROM-Header)**
   1. **[Interrupts](https://github.com/alekmaul/pvsneslib/wiki/Interrupt-Management)**
   1. **[HiRom and FastRom](https://github.com/alekmaul/pvsneslib/wiki/HiRom-and-FastRom)**
   1. **[Graphic Visual Effects]( https://github.com/alekmaul/pvsneslib/wiki/Graphic-Visual-Effects)**
