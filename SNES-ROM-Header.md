@@ -1,6 +1,68 @@
+
 All SNES rom have an internal header that is used to identifying the game, producer, region and technical aspects of the ROM. It's often referred as Internal ROM Header or SNES Software Specification.
 
 Although it's not required to run a game on real hardware, the SNES ROM Header was used during the Nintendo approval process for validation and it's also used by the SNES emulators to identify and determine the memory layout and ROM type.
+
+## Generating hdr.asm automatically
+
+PVSnesLib automatically generates the SNES ROM header during the build process.
+
+>[!IMPORTANT]
+>Since v4.6 of **PVSnesLib**, you should **never edit `hdr.asm` manually**. This file is generated automatically during compilation from your project configuration and the final linked ROM.
+
+The generated header contains all metadata required by the SNES cartridge format, including:
+
+- Internal ROM title
+- Memory mapping (LoROM / HiROM)
+- ROM speed (SlowROM / FastROM)
+- Cartridge type
+- ROM size
+- SRAM size
+- Region
+- Version
+- Checksum
+- Interrupt vectors
+
+Although the SNES hardware itself only uses a small portion of this information during startup, emulators, flash cartridges, ROM utilities and debugging tools rely heavily on the header being correct.
+
+## Automatic Header Generation
+
+`devkitsnes/snes_rules` creates automatically `hdr.asm` for you from **Makefile** variables, before the rest of the build even looks for source files, so the generated file gets compiled and linked exactly like a normal `hdr.asm`.
+
+>[!NOTE]
+>If your project needs something the variables above can't express (a coprocessor cartridge type with extra header fields, a custom memory map, etc.), set `AUTOHDR := 0` before the `include` line and keep
+committing your own `hdr.asm` as before — nothing else changes.
+
+### Configurable Header Fields
+
+Set any of these in your project's `Makefile`, **before** `include ${PVSNESLIB_HOME}/devkitsnes/snes_rules`.
+
+| Variable        | Meaning                                   | Default        |
+|-----------------|--------------------------------------------|----------------|
+| `ROMTITLE`      | Game title burned into the header (≤21 chars) | value of `ROMNAME` |
+| `CARTRIDGETYPE` | Cartridge hardware byte (see above) | `00` |
+| `ROMSIZE`       | ROM size code (see above) | `08` (2 Mbit) |
+| `ROMBANKS`      | Number of 32 KB banks for `.ROMBANKS` (see above) | `08` |
+| `SRAMSIZE`      | SRAM size code (see above) | `00`           |
+| `COUNTRY`       | Country/region code (see above) | `01` (US)      |
+| `LICENSEECODE`  | Licensee code (see above) | `00` |
+| `VERSION`       | ROM version byte (see above) | `00` |
+
+`LOROM`/`HIROM` and `SLOWROM`/`FASTROM` are filled in automatically from the `HIROM` and `FASTROM` variables you already set for the [HiRom and FastRom](https://github.com/alekmaul/pvsneslib/wiki/HiRom-and-FastRom) build modes.
+
+Example, matching the classic hello_world header:
+
+```makefile
+export ROMNAME  := hello_world
+export ROMTITLE := LIBSNES HELLO WORLD
+export ROMSIZE  := 08
+export SRAMSIZE := 00
+export COUNTRY  := 01
+
+include ${PVSNESLIB_HOME}/devkitsnes/snes_rules
+```
+
+## Cartridge generic header information
 
 The data starts at SNES address $00:FFB0 and ends at $00:FFDF. $00:FFE0 though $00:FFFF contains the SNES vector information and it's actually used by the SNES CPU to determine where to execute when an interrupt occurs.
 
@@ -9,8 +71,6 @@ The header is located at the CPU address range $00FFC0-$00FFDF, right before the
 This means that the location of the header within the actual ROM file will change based on the cartridge's memory map mode - with LoROM games placing it at $007Fxx, HiROM games placing it at $00FFxx, and ExHiROM games placing it at $40FFxx.  
 
 Therefore, if it's correctly filled out, an emulator will have a higher chance of being able to figure out where the header is. See: Header Verification below.
-
-## Cartridge header  
 
 |ADDRESS|LENGTH|DATA NAME|  
 |-------|------|---------|  
@@ -25,33 +85,7 @@ Therefore, if it's correctly filled out, an emulator will have a higher chance o
 |$00:FFDC|2 bytes|Complement Check|  
 |$00:FFDE|2 bytes|Check Sum|  
 
-## The `.SNESHEADER` Structure  
 
-In PVSnesLib, the header is typically defined in `hdr.asm` assembly file or a library configuration file. Here is the standard structure: 
-
-```assembly
-.SNESHEADER
-  ID "SNES"                      ; 4-byte ID (Always "SNES")
-  
-  NAME "MY EPIC GAME        "    ; Game Title Specification (21 bytes)
-  
-  ; FASTROM ($30) or SLOWROM ($20) + Addressing Mode
-  ; LoROM = $20, HiROM = $21
-  ROMBANKSIZE $8000              ; 32KB per bank (Standard LoROM)
-  ROMBANKS 8                     ; Total number of 32KB banks (e.g., 2Mbits)
-
-  SLOWROM
-  LOROM
-
-  CARTRIDGETYPE $00              ; $00 = ROM only, $01 = ROM + RAM, $02 = ROM + SRAM
-  ROMSIZE $08                    ; $08 = 2 Mbits, $09 = 4 Mbits, etc.
-  SRAMSIZE $00                   ; $00 = No SRAM, $01 = 16kbits, $03 = 64kbits
-  COUNTRY $01                    ; $01 = USA (NTSC), $00 = Japan (NTSC), $02 = Europe (PAL)
-  LICENSEECODE $00               ; Developer ID
-  VERSION $00                    ; Game Version 1.0, standard for new homebrew projects
-.ENDME
-
-```
 ### Game Title Specification  
 The game title is 21 bytes long, encoded with the JIS X 0201 character set (which consists of standard ASCII plus katakana). If the title is shorter than 21 bytes, then the remainder should be padded with spaces (0x20).  
 
@@ -171,44 +205,6 @@ This entry is primarily used for **software versioning**. When a game was re-rel
 | `$01` | 1.1 | First revision (Bug fixes, censorship changes). |
 | `$02` | 1.2 | Second revision (Rare, usually for major overhauls). |
 | `$03+` | 1.3+ | Subsequent revisions. |
-
-## Generating hdr.asm automatically
-
->[!IMPORTANT]
->Since v4.6, PVSnesLib projects don't need to keep a hand-written `hdr.asm`.  
-
-`devkitsnes/snes_rules` creates automatically it for you from **Makefile** variables, before the rest of the build even looks for source files, so the generated file gets compiled and linked exactly like a normal `hdr.asm`.
-
-Set any of these in your project's `Makefile`, **before** `include ${PVSNESLIB_HOME}/devkitsnes/snes_rules`.
-
-| Variable        | Meaning                                   | Default        |
-|-----------------|--------------------------------------------|----------------|
-| `ROMTITLE`      | Game title burned into the header (≤21 chars) | value of `ROMNAME` |
-| `CARTRIDGETYPE` | Cartridge hardware byte (see above) | `00` |
-| `ROMSIZE`       | ROM size code (see above) | `08` (2 Mbit) |
-| `ROMBANKS`      | Number of 32 KB banks for `.ROMBANKS` (see above) | `08` |
-| `SRAMSIZE`      | SRAM size code (see above) | `00`           |
-| `COUNTRY`       | Country/region code (see above) | `01` (US)      |
-| `LICENSEECODE`  | Licensee code (see above) | `00` |
-| `VERSION`       | ROM version byte (see above) | `00` |
-
-`LOROM`/`HIROM` and `SLOWROM`/`FASTROM` are filled in automatically from the `HIROM` and `FASTROM` variables you already set for the [HiRom and FastRom](https://github.com/alekmaul/pvsneslib/wiki/HiRom-and-FastRom) build modes — you don't set them here.
-
-Example, matching the classic hello_world header:
-
-```makefile
-export ROMNAME  := hello_world
-export ROMTITLE := LIBSNES HELLO WORLD
-export ROMSIZE  := 08
-export SRAMSIZE := 00
-export COUNTRY  := 01
-
-include ${PVSNESLIB_HOME}/devkitsnes/snes_rules
-```
-
->[!NOTE]
->If your project needs something the variables above can't express (a coprocessor cartridge type with extra header fields, a custom memory map, etc.), set `AUTOHDR := 0` before the `include` line and keep
-committing your own `hdr.asm` as before — nothing else changes.
 
 ### Real-World Examples
 
