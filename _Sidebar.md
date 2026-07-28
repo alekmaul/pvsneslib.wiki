@@ -22,20 +22,20 @@
   1. **[Score Engine](https://github.com/alekmaul/pvsneslib/wiki/Score-Engine)**
 
 # Programming Techniques #
-  1. **[Showcase examples](https://github.com/alekmaul/pvsneslib/wiki/Examples-gallery)**
+  1. **[SNES ROM Header](https://github.com/alekmaul/pvsneslib/wiki/SNES-ROM-Header)**
   1. **[Interrupts](https://github.com/alekmaul/pvsneslib/wiki/Interrupt-Management)**
   1. **[HiRom and FastRom](https://github.com/alekmaul/pvsneslib/wiki/HiRom-and-FastRom)**
   1. **[Graphic Visual Effects]( https://github.com/alekmaul/pvsneslib/wiki/Graphic-Visual-Effects)**
   1. **[Pal and NTSC]( https://github.com/alekmaul/pvsneslib/wiki/PAL-and-NTSC)**
   1. **[ASM development](https://github.com/alekmaul/pvsneslib/wiki/Write-assembly-code)**
   1. **[Graphic Memory Best Practices](https://github.com/alekmaul/pvsneslib/wiki/VRAM-Best-Practices)**
+  1. **[Showcase examples](https://github.com/alekmaul/pvsneslib/wiki/Examples-gallery)**
   
 # Misc #
   1. **[PVSneslib and Mesen2](https://github.com/alekmaul/pvsneslib/wiki/PVSneslib-and-Mesen2)**
   1. **[Logging with Mesen 2 emulator](https://github.com/alekmaul/pvsneslib/wiki/Logging-with-Mesen2-emulator)**
   1. **[First steps with No$sns emulator](https://github.com/alekmaul/pvsneslib/wiki/First-steps-with-No$sns-emulator)**
   1. **[Roadmap](https://github.com/alekmaul/pvsneslib/wiki/Roadmap)**
-  1. **[SNES ROM Header](https://github.com/alekmaul/pvsneslib/wiki/SNES-ROM-Header)**
   1. **[Tips and Bugs](https://github.com/alekmaul/pvsneslib/wiki/Tips-and-Bugs)**
   1. **[Community FAQ](https://github.com/alekmaul/pvsneslib/wiki/Community-FAQ)**
   1. **[Community code](https://github.com/alekmaul/pvsneslib/wiki/Community-code)**
