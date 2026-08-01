@@ -18,7 +18,7 @@ Submit one feature or one bug fix per Pull Request. Small PRs are easier to revi
 1. Usefulness: Changes and features may not be accepted if we determine they're not useful enough or they are out of scope.  
 1. Documented: New APIs or major features should include or update an example demonstrating their usage. Update the documentation whenever you change or add a public API.
 
->[NOTE]
+>[!NOTE]
 >**Pull requests may be rejected for a variety of reasons, even if they are functional. Please consult with the team before making any significant changes.**
 
 ## Semantic Commit Messages
