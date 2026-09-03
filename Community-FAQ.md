@@ -86,12 +86,13 @@ Please create a minimal code to reproduce it then create an [issue](https://gith
 
 ### Can we create HiROM games with the lib?
 
-No, PVSnesLib currently works with LoROM games only but it may be implemented in the future !
+Yes, PVSnesLib now supports LoRom, HiRom, SlowRom and FastRom. Just check this wiki page: https://github.com/alekmaul/pvsneslib/wiki/HiRom-and-FastRom
 
 ### Why is it called PVSnesLib?
 
 The library could not be named LibSnes because another project with the same name already existed.
 The "PV" letters comes from **P**ortablde**V**, the name of Alekmaul's [website](https://www.portabledev.com).
+After that point, tne name involved to Programmer Valuable Snes Library, so PVSnesLib!
 
 ### I would like to share my project with PVSneslib community
 
