@@ -7,12 +7,15 @@ You can use a tool like [openMPT](https://openmpt.org/) to create your song.
 ## Compression setup in OpenMPT  
 
 > [!IMPORTANT]  
-> *OpenMPT enables IT sample compression by default now, which SNESMOD doesn't support.
-You must change default setup to disable it.*  
+> *OpenMPT enables IT sample compression by default now, which SNESMOD doesn't support.*  
 
-And then click on the Advanced tab and search for ITCompression. You will find two values. ITCompressionMono and ITCompressionStereo.
+You must change default setup to disable it.  
+<img width="329" height="253" alt="openMPTcompr_1image" src="https://github.com/user-attachments/assets/e96ae1ea-1620-4452-b2d7-bc48b5f0da18" />
 
-By default, the former is set to 7 and the latter is set to 4. Set them both to 0.
+And then click on the Advanced tab and search for ITCompression. You will find two values. ITCompressionMono and ITCompressionStereo.  
+<img width="438" height="263" alt="openMPTcompr_2image" src="https://github.com/user-attachments/assets/6697acd7-eab6-4828-a3a9-c5a2feba441b" />
+
+By default, the former is set to 7 and the latter is set to 4. Set them both to 0.  
 
 ## Composition rules for your IT files
 
