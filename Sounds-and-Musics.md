@@ -4,6 +4,16 @@ PVSneslib uses Impulse Tracker (IT) files to play musics, it also uses a specifi
 
 You can use a tool like [openMPT](https://openmpt.org/) to create your song.  
 
+## Compression setup in OpenMPT  
+
+> [!IMPORTANT]  
+> *OpenMPT enables IT sample compression by default now, which SNESMOD doesn't support.
+You must change default setup to disable it.*  
+
+And then click on the Advanced tab and search for ITCompression. You will find two values. ITCompressionMono and ITCompressionStereo.
+
+By default, the former is set to 7 and the latter is set to 4. Set them both to 0.
+
 ## Composition rules for your IT files
 
 Impulse tracker format must be used. 8 Channels MAX!  
